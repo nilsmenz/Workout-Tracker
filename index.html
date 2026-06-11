@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runner Strength — 2x Weekly Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0f0f0f;
+    --dark: #1a1a1a;
+    --panel: #222222;
+    --border: #2e2e2e;
+    --accent: #c8f135;
+    --accent-dim: #9ab82a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --white: #f5f5f5;
+    --red: #ff4d4d;
+    --green: #4dff91;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-tab {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .nav-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 10vw, 100px);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--accent); display: block; }
+
+  .hero-sub {
+    max-width: 520px;
+    margin: 0 auto 36px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  /* NOTES BANNER */
+  .notes-banner {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .note-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN LAYOUT */
+  .program {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 768px) { .program { grid-template-columns: 1fr; } }
+
+  /* DAY BLOCK */
+  .day-block {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .day-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .day-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .day-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 0.03em;
+  }
+
+  /* EXERCISE CARD */
+  .exercise {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .exercise:last-child { border-bottom: none; }
+
+  .exercise-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+  }
+  .exercise-header:hover { background: #252525; }
+
+  .ex-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .ex-info { flex: 1; }
+
+  .ex-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .ex-sets { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .ex-toggle {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .exercise.open .ex-toggle { transform: rotate(45deg); color: var(--accent); }
+
+  .exercise-detail {
+    display: none;
+    padding: 0 24px 20px 64px;
+  }
+  .exercise.open .exercise-detail { display: block; }
+
+  .gif-container {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 16/9;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .gif-container img { width: 100%; height: 100%; object-fit: cover; }
+  .gif-loading { position: absolute; color: var(--muted); font-size: 12px; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .ex-instructions { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+
+  .ex-cues { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+  .cue { display: flex; gap: 10px; font-size: 12px; color: var(--text); align-items: flex-start; }
+  .cue-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+  /* LOG SECTION inside exercise */
+  .log-section {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+
+  .log-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .log-inputs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .log-inputs input {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    padding: 7px 10px;
+    border-radius: 3px;
+    width: 90px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .log-inputs input:focus { border-color: var(--accent); }
+  .log-inputs input::placeholder { color: var(--muted); font-size: 11px; }
+
+  .log-inputs label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .btn-log {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-log:hover { background: var(--accent-dim); }
+
+  .recent-logs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .recent-log-item {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    align-items: center;
+  }
+
+  .recent-log-date { color: var(--muted); min-width: 70px; }
+  .recent-log-weight { color: var(--white); font-weight: 600; }
+  .recent-log-pr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(200,241,53,0.1);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  /* ===== TRACKER PAGE ===== */
+  .tracker-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .tracker-header {
+    margin-bottom: 32px;
+  }
+
+  .tracker-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .tracker-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  @media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+  .stat-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-value.accent { color: var(--accent); }
+
+  /* WEEKLY CALENDAR */
+  .week-section { margin-bottom: 36px; }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .week-day {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .week-day.has-workout { border-color: var(--accent); }
+  .week-day.today { background: var(--panel); }
+
+  .week-day-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .week-day-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .week-day.has-workout .week-day-num { color: var(--accent); }
+
+  .week-day-dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 4px auto 0;
+  }
+
+  /* HISTORY TABLE */
+  .history-section { margin-bottom: 36px; }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .history-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .history-table td {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .history-table tr:last-child td { border-bottom: none; }
+  .history-table tr:hover td { background: var(--panel); }
+
+  .history-table .td-date { color: var(--muted); font-size: 12px; }
+  .history-table .td-ex { font-weight: 600; }
+  .history-table .td-weight { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; }
+  .history-table .td-pr { color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--muted);
+    font-size: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+  }
+
+  .empty-state strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  /* PR BOARD */
+  .pr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .pr-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .pr-card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .pr-card-weight {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .pr-card-weight span { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .pr-card-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .pr-card.empty .pr-card-weight { color: var(--muted); font-size: 18px; }
+
+  /* BTN */
+  .btn-clear {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    float: right;
+    margin-top: -4px;
+  }
+
+  .btn-clear:hover { border-color: var(--red); color: var(--red); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('program')">Program</div>
+  <div class="nav-tab" onclick="switchTab('tracker')">Progress Tracker</div>
+</div>
+
+<!-- ===== PROGRAM PAGE ===== -->
+<div id="page-program" class="page active">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Strength for Runners</div>
+    <h1>Train<span>Faster.</span></h1>
+    <p class="hero-sub">A 2-day weekly strength program built for long-distance speed. Click any exercise to see how it's done and log your sets.</p>
+    <div class="hero-tags">
+      <span class="tag">2x per week</span>
+      <span class="tag">Full Gym</span>
+      <span class="tag">Long Distance</span>
+      <span class="tag">Speed & Power</span>
+    </div>
+  </div>
+
+  <div class="notes-banner">
+    <div class="note-item"><div class="note-dot"></div>Space days 3+ apart from hard run days</div>
+    <div class="note-item"><div class="note-dot"></div>Progressive overload on squat & deadlift</div>
+    <div class="note-item"><div class="note-dot"></div>Nordic curls: start slow, they're brutal</div>
+    <div class="note-item"><div class="note-dot"></div>Warm up 5–10 min before lifting</div>
+  </div>
+
+  <div class="program">
+
+    <!-- DAY 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-label">Day 1</span>
+        <span class="day-title">Lower Body Power</span>
+      </div>
+
+      <div class="exercise" id="ex-squat">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">01</div>
+          <div class="ex-info">
+            <div class="ex-name">Barbell Back Squat</div>
+            <div class="ex-sets">3 sets × 5 reps — heavy</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3ohjV3KahwmqwMtjfy/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Barbell Back Squat"></div>
+          <p class="ex-instructions">The foundation of lower body strength. Bar sits on your upper traps, feet shoulder-width apart. Drive through your heels to stand.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Brace your core hard before you descend</div>
+            <div class="cue"><div class="cue-dot"></div>Knees track over toes — don't let them cave</div>
+            <div class="cue"><div class="cue-dot"></div>Aim for hip crease below parallel</div>
+            <div class="cue"><div class="cue-dot"></div>Keep chest tall on the way up</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-squat-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-squat-reps" min="1" value="5">
+              <button class="btn-log" onclick="logSet('Barbell Back Squat', 'input-squat-weight', 'input-squat-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-squat"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise" id="ex-rdl">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">02</div>
+          <div class="ex-info">
+            <div class="ex-name">Romanian Deadlift</div>
+            <div class="ex-sets">3 sets × 8 reps</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Romanian Deadlift"></div>
+          <p class="ex-instructions">Targets hamstrings and glutes heavily — exactly what runners need. Hinge at the hips, not the waist, keeping the bar close to your legs.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Soft bend in the knees — don't squat it</div>
+            <div class="cue"><div class="cue-dot"></div>Push your hips back as far as possible</div>
+            <div class="cue"><div class="cue-dot"></div>Feel the stretch in your hamstrings before driving up</div>
+            <div class="cue"><div class="cue-dot"></div>Neutral spine throughout — no rounding</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-rdl-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-rdl-reps" min="1" value="8">
+              <button class="btn-log" onclick="logSet('Romanian Deadlift', 'input-rdl-weight', 'input-rdl-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-rdl"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">03</div>
+          <div class="ex-info">
+            <div class="ex-name">Bulgarian Split Squat</div>
+            <div class="ex-sets">3 sets × 8 reps each leg</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3ohjUMjSGKL6t8FZDO/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Bulgarian Split Squat"></div>
+          <p class="ex-instructions">Single-leg work is critical for runners. Rear foot elevated on a bench, front foot forward. Builds unilateral strength and corrects imbalances.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Front foot far enough forward that shin stays vertical</div>
+            <div class="cue"><div class="cue-dot"></div>Drive straight down, not forward</div>
+            <div class="cue"><div class="cue-dot"></div>Keep most weight on the front leg</div>
+            <div class="cue"><div class="cue-dot"></div>Use dumbbells or a barbell for load</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-bss-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-bss-reps" min="1" value="8">
+              <button class="btn-log" onclick="logSet('Bulgarian Split Squat', 'input-bss-weight', 'input-bss-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-bss"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">04</div>
+          <div class="ex-info">
+            <div class="ex-name">Single-Leg Calf Raise</div>
+            <div class="ex-sets">3 sets × 15 reps each leg</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/xT9IgAakXAITp1ZRSS/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Single Leg Calf Raise"></div>
+          <p class="ex-instructions">Calf strength is one of the most underrated factors in running economy. Do these off a step for full range of motion.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Full range — heel drops below step level</div>
+            <div class="cue"><div class="cue-dot"></div>Pause at the top for 1 second</div>
+            <div class="cue"><div class="cue-dot"></div>Slow 3-second lowering phase</div>
+            <div class="cue"><div class="cue-dot"></div>Add weight via dumbbell when bodyweight feels easy</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-calf-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-calf-reps" min="1" value="15">
+              <button class="btn-log" onclick="logSet('Single-Leg Calf Raise', 'input-calf-weight', 'input-calf-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-calf"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">05</div>
+          <div class="ex-info">
+            <div class="ex-name">Copenhagen Plank</div>
+            <div class="ex-sets">3 sets × 20 sec each side</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/26BRzozg4TCBXv6QU/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Copenhagen Plank"></div>
+          <p class="ex-instructions">One of the best exercises for hip adductor and groin stability — a major injury prevention tool for runners. Top foot rests on a bench.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Body in a straight line — don't sag</div>
+            <div class="cue"><div class="cue-dot"></div>Bottom leg can be bent (easier) or straight (harder)</div>
+            <div class="cue"><div class="cue-dot"></div>Brace your core and squeeze your glute</div>
+            <div class="cue"><div class="cue-dot"></div>Build up from 10 sec if new to this</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <label>Duration (sec)</label>
+              <input type="number" placeholder="Seconds" id="input-cop-weight" min="0" style="width:110px">
+              <input type="number" placeholder="Sets" id="input-cop-reps" min="1" value="3">
+              <button class="btn-log" onclick="logSet('Copenhagen Plank', 'input-cop-weight', 'input-cop-reps', true)">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-cop"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end day 1 -->
+
+    <!-- DAY 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-label">Day 2</span>
+        <span class="day-title">Posterior Chain + Core</span>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">01</div>
+          <div class="ex-info">
+            <div class="ex-name">Deadlift</div>
+            <div class="ex-sets">3 sets × 5 reps — heavy</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3ohjUQMNSMSp4kMwhq/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Deadlift"></div>
+          <p class="ex-instructions">The king of posterior chain development. Builds total-body power that directly transfers to running speed and endurance.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Bar over mid-foot before you pull</div>
+            <div class="cue"><div class="cue-dot"></div>Hips and shoulders rise at the same rate</div>
+            <div class="cue"><div class="cue-dot"></div>Push the floor away — don't think of pulling up</div>
+            <div class="cue"><div class="cue-dot"></div>Lock out glutes at the top</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-dl-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-dl-reps" min="1" value="5">
+              <button class="btn-log" onclick="logSet('Deadlift', 'input-dl-weight', 'input-dl-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-dl"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">02</div>
+          <div class="ex-info">
+            <div class="ex-name">Hip Thrust</div>
+            <div class="ex-sets">3 sets × 10 reps</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/l0HlKrB02QY0f1mbm/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Hip Thrust"></div>
+          <p class="ex-instructions">Best glute isolation exercise available. Strong glutes are your biggest engine for running — especially important for hill running and late-race kick.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Upper back on bench, bar across hip crease (use a pad)</div>
+            <div class="cue"><div class="cue-dot"></div>Drive through heels, squeeze hard at top</div>
+            <div class="cue"><div class="cue-dot"></div>Body forms a straight line at peak — don't hyperextend</div>
+            <div class="cue"><div class="cue-dot"></div>3-second hold at top for maximum glute activation</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-ht-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-ht-reps" min="1" value="10">
+              <button class="btn-log" onclick="logSet('Hip Thrust', 'input-ht-weight', 'input-ht-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-ht"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">03</div>
+          <div class="ex-info">
+            <div class="ex-name">Nordic Hamstring Curl</div>
+            <div class="ex-sets">3 sets × 6 reps — slow eccentric</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3oEjI5i8CLELLmEqbm/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Nordic Hamstring Curl"></div>
+          <p class="ex-instructions">One of the single best injury prevention exercises for runners. Dramatically reduces hamstring strain risk. Anchor feet under a bar or have a partner hold them.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Lower yourself as slowly as possible — 4–5 seconds</div>
+            <div class="cue"><div class="cue-dot"></div>Use your hands to catch yourself at the bottom</div>
+            <div class="cue"><div class="cue-dot"></div>Pull yourself back up using hamstrings + a small push</div>
+            <div class="cue"><div class="cue-dot"></div>Start with just 3 reps if you're new — these are brutal</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Reps" id="input-nhc-reps" min="1" value="6" style="width:80px">
+              <button class="btn-log" onclick="logSet('Nordic Hamstring Curl', null, 'input-nhc-reps', false, true)">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-nhc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">04</div>
+          <div class="ex-info">
+            <div class="ex-name">Step-Up with Knee Drive</div>
+            <div class="ex-sets">3 sets × 10 reps each leg</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3ohjV5q7P1OmX7OFLW/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Step Up"></div>
+          <p class="ex-instructions">Mimics the single-leg push-off of running. The knee drive at the top trains hip flexor strength which directly improves stride length.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Use a box or bench at knee height</div>
+            <div class="cue"><div class="cue-dot"></div>Drive through the heel of the elevated foot</div>
+            <div class="cue"><div class="cue-dot"></div>Bring the opposite knee up explosively to hip height</div>
+            <div class="cue"><div class="cue-dot"></div>Control the descent — don't drop down</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-su-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-su-reps" min="1" value="10">
+              <button class="btn-log" onclick="logSet('Step-Up with Knee Drive', 'input-su-weight', 'input-su-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-su"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">05</div>
+          <div class="ex-info">
+            <div class="ex-name">Dead Bug</div>
+            <div class="ex-sets">3 sets × 10 reps each side</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/l46CbZ7KWEhN1oci4/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Dead Bug"></div>
+          <p class="ex-instructions">Trains deep core stability and anti-rotation — the kind of core strength that keeps your torso efficient at mile 18.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Press your lower back into the floor throughout</div>
+            <div class="cue"><div class="cue-dot"></div>Extend opposite arm and leg simultaneously</div>
+            <div class="cue"><div class="cue-dot"></div>Exhale fully as you extend</div>
+            <div class="cue"><div class="cue-dot"></div>Move slowly — control beats speed here</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Reps each side" id="input-db-reps" min="1" value="10" style="width:120px">
+              <button class="btn-log" onclick="logSet('Dead Bug', null, 'input-db-reps', false, true)">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-db"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="exercise-header" onclick="toggleEx(this.parentElement)">
+          <div class="ex-num">06</div>
+          <div class="ex-info">
+            <div class="ex-name">Pallof Press</div>
+            <div class="ex-sets">3 sets × 12 reps each side</div>
+          </div>
+          <div class="ex-toggle">+</div>
+        </div>
+        <div class="exercise-detail">
+          <div class="gif-container"><span class="gif-loading">Loading...</span><img src="https://media.giphy.com/media/3ohjV7EFoUG4WG2PMk/giphy.gif" onload="this.previousElementSibling.style.display='none'" alt="Pallof Press"></div>
+          <p class="ex-instructions">Anti-rotation core exercise using a cable machine. Trains your core to resist twisting — critical for keeping your form together in the back half of a long race.</p>
+          <div class="ex-cues">
+            <div class="cue"><div class="cue-dot"></div>Set cable at chest height, stand sideways to machine</div>
+            <div class="cue"><div class="cue-dot"></div>Hold cable at chest, then press straight out and back</div>
+            <div class="cue"><div class="cue-dot"></div>Resist the pull — don't let your torso rotate</div>
+            <div class="cue"><div class="cue-dot"></div>Keep hips square and feet shoulder-width</div>
+          </div>
+          <div class="log-section">
+            <div class="log-section-title">Log This Set</div>
+            <div class="log-inputs">
+              <input type="number" placeholder="Weight (lbs)" id="input-pp-weight" min="0">
+              <input type="number" placeholder="Reps" id="input-pp-reps" min="1" value="12">
+              <button class="btn-log" onclick="logSet('Pallof Press', 'input-pp-weight', 'input-pp-reps')">Log Set</button>
+            </div>
+            <div class="recent-logs" id="recent-pp"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end day 2 -->
+  </div><!-- end program grid -->
+</div><!-- end program page -->
+
+<!-- ===== TRACKER PAGE ===== -->
+<div id="page-tracker" class="page">
+  <div class="tracker-page">
+
+    <div class="tracker-header">
+      <h2>Progress Tracker</h2>
+      <p>Your logged sets, personal records, and workout history.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Sets Logged</div>
+        <div class="stat-value accent" id="stat-sets">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Workouts</div>
+        <div class="stat-value" id="stat-workouts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Personal Records</div>
+        <div class="stat-value accent" id="stat-prs">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">This Week</div>
+        <div class="stat-value" id="stat-week">0</div>
+      </div>
+    </div>
+
+    <!-- WEEK VIEW -->
+    <div class="week-section">
+      <div class="section-title">This Week</div>
+      <div class="week-grid" id="week-grid"></div>
+    </div>
+
+    <!-- PR BOARD -->
+    <div class="section-title">Personal Records</div>
+    <div class="pr-grid" id="pr-grid"></div>
+
+    <!-- HISTORY -->
+    <div class="history-section">
+      <div class="section-title">
+        All Logged Sets
+        <button class="btn-clear" onclick="clearAll()">Clear All Data</button>
+      </div>
+      <div id="history-container"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Runner Strength Program · 2x Weekly · Built for Long Distance Speed</footer>
+
+<script>
+// ===== STORAGE =====
+const STORAGE_KEY = 'runner-strength-logs';
+
+function getLogs() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+}
+
+function saveLogs(logs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+}
+
+// ===== EXERCISE KEY MAP =====
+const exKeyMap = {
+  'Barbell Back Squat': 'squat',
+  'Romanian Deadlift': 'rdl',
+  'Bulgarian Split Squat': 'bss',
+  'Single-Leg Calf Raise': 'calf',
+  'Copenhagen Plank': 'cop',
+  'Deadlift': 'dl',
+  'Hip Thrust': 'ht',
+  'Nordic Hamstring Curl': 'nhc',
+  'Step-Up with Knee Drive': 'su',
+  'Dead Bug': 'db',
+  'Pallof Press': 'pp'
+};
+
+const ALL_EXERCISES = Object.keys(exKeyMap);
+
+// ===== LOG A SET =====
+function logSet(exName, weightId, repsId, isTime = false, bodyweightOnly = false) {
+  const repsEl = document.getElementById(repsId);
+  const reps = parseInt(repsEl ? repsEl.value : 0);
+  if (!reps || reps < 1) { alert('Enter reps/time first'); return; }
+
+  let weight = null;
+  if (!bodyweightOnly && weightId) {
+    const weightEl = document.getElementById(weightId);
+    weight = weightEl ? parseFloat(weightEl.value) || 0 : 0;
+  }
+
+  const logs = getLogs();
+  const entry = {
+    id: Date.now(),
+    exercise: exName,
+    weight: weight,
+    reps: reps,
+    isTime: isTime,
+    bodyweightOnly: bodyweightOnly,
+    date: new Date().toISOString()
+  };
+  logs.unshift(entry);
+  saveLogs(logs);
+
+  // Refresh inline recent logs
+  renderRecentLogs(exName);
+  // Flash feedback
+  const btn = document.querySelector(`button[onclick*="${weightId || repsId}"]`);
+  if (btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Logged!';
+    btn.style.background = '#4dff91';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1200);
+  }
+}
+
+// ===== RENDER RECENT LOGS (inline) =====
+function renderRecentLogs(exName) {
+  const key = exKeyMap[exName];
+  if (!key) return;
+  const container = document.getElementById('recent-' + key);
+  if (!container) return;
+
+  const logs = getLogs().filter(l => l.exercise === exName).slice(0, 3);
+  if (!logs.length) { container.innerHTML = ''; return; }
+
+  const pr = getPR(exName);
+  container.innerHTML = logs.map(l => {
+    const d = new Date(l.date);
+    const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const isPR = !l.bodyweightOnly && l.weight && l.weight === pr;
+    let val = '';
+    if (l.bodyweightOnly) val = `${l.reps} reps`;
+    else if (l.isTime) val = `${l.weight}s × ${l.reps} sets`;
+    else if (l.weight) val = `${l.weight} lbs × ${l.reps}`;
+    else val = `${l.reps} reps`;
+    return `<div class="recent-log-item">
+      <span class="recent-log-date">${dateStr}</span>
+      <span class="recent-log-weight">${val}</span>
+      ${isPR ? '<span class="recent-log-pr">PR</span>' : ''}
+    </div>`;
+  }).join('');
+}
+
+function getPR(exName) {
+  const logs = getLogs().filter(l => l.exercise === exName && l.weight);
+  if (!logs.length) return null;
+  return Math.max(...logs.map(l => l.weight));
+}
+
+// ===== INIT INLINE LOGS =====
+function initInlineLogs() {
+  ALL_EXERCISES.forEach(ex => renderRecentLogs(ex));
+}
+
+// ===== TRACKER PAGE =====
+function renderTracker() {
+  const logs = getLogs();
+
+  // Stats
+  const totalSets = logs.length;
+  const uniqueDays = new Set(logs.map(l => l.date.slice(0,10))).size;
+  let prCount = 0;
+  ALL_EXERCISES.forEach(ex => { if (getPR(ex)) prCount++; });
+  const today = new Date();
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - today.getDay());
+  weekStart.setHours(0,0,0,0);
+  const weekSets = logs.filter(l => new Date(l.date) >= weekStart).length;
+
+  document.getElementById('stat-sets').textContent = totalSets;
+  document.getElementById('stat-workouts').textContent = uniqueDays;
+  document.getElementById('stat-prs').textContent = prCount;
+  document.getElementById('stat-week').textContent = weekSets;
+
+  // Week grid
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const weekGrid = document.getElementById('week-grid');
+  weekGrid.innerHTML = '';
+  const workoutDays = new Set(logs.filter(l => new Date(l.date) >= weekStart).map(l => l.date.slice(0,10)));
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart);
+    d.setDate(weekStart.getDate() + i);
+    const dateStr = d.toISOString().slice(0,10);
+    const isToday = dateStr === new Date().toISOString().slice(0,10);
+    const hasWorkout = workoutDays.has(dateStr);
+    weekGrid.innerHTML += `<div class="week-day ${hasWorkout ? 'has-workout' : ''} ${isToday ? 'today' : ''}">
+      <div class="week-day-name">${days[i]}</div>
+      <div class="week-day-num">${d.getDate()}</div>
+      ${hasWorkout ? '<div class="week-day-dot"></div>' : ''}
+    </div>`;
+  }
+
+  // PR Board
+  const prGrid = document.getElementById('pr-grid');
+  prGrid.innerHTML = ALL_EXERCISES.map(ex => {
+    const pr = getPR(ex);
+    const prLog = pr ? getLogs().find(l => l.exercise === ex && l.weight === pr) : null;
+    const dateStr = prLog ? new Date(prLog.date).toLocaleDateString('en-US', {month:'short', day:'numeric'}) : '';
+    return `<div class="pr-card ${pr ? '' : 'empty'}">
+      <div class="pr-card-name">${ex}</div>
+      <div class="pr-card-weight">${pr ? pr + '<span> lbs</span>' : '—'}</div>
+      ${dateStr ? `<div class="pr-card-date">${dateStr}</div>` : '<div class="pr-card-date">Not logged yet</div>'}
+    </div>`;
+  }).join('');
+
+  // History table
+  const histContainer = document.getElementById('history-container');
+  if (!logs.length) {
+    histContainer.innerHTML = `<div class="empty-state"><strong>No sets logged yet</strong>Head to the Program tab and log your first workout.</div>`;
+    return;
+  }
+
+  histContainer.innerHTML = `<table class="history-table">
+    <thead><tr>
+      <th>Date</th><th>Exercise</th><th>Weight / Time</th><th>Reps</th><th></th>
+    </tr></thead>
+    <tbody>
+      ${logs.map(l => {
+        const d = new Date(l.date);
+        const dateStr = d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+        const timeStr = d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+        const pr = getPR(l.exercise);
+        const isPR = !l.bodyweightOnly && l.weight && l.weight === pr;
+        let wtDisplay = l.bodyweightOnly ? 'BW' : l.isTime ? `${l.weight}s` : l.weight ? `${l.weight} lbs` : 'BW';
+        return `<tr>
+          <td class="td-date">${dateStr} <span style="opacity:.5">${timeStr}</span></td>
+          <td class="td-ex">${l.exercise}</td>
+          <td class="td-weight">${wtDisplay}</td>
+          <td>${l.reps}</td>
+          <td class="td-pr">${isPR ? 'PR' : ''}</td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+}
+
+function clearAll() {
+  if (confirm('Clear all logged data? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    initInlineLogs();
+    renderTracker();
+  }
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('page-' + tab).classList.add('active');
+  if (tab === 'tracker') renderTracker();
+}
+
+// ===== EXERCISE TOGGLE =====
+function toggleEx(el) { el.classList.toggle('open'); }
+
+// ===== INIT =====
+initInlineLogs();
+</script>
+
+</body>
+</html>
